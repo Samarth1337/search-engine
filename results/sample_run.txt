@@ -1,0 +1,223 @@
+============================================================
+Sample run -- 10 domain queries against the cascade pipeline
+Candidate names anonymised to "Candidate A/B/C ..." for privacy.
+============================================================
+
+============================================================
+Running: tax_lawyer -- Tax Lawyer
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=80)...
+  Got 80 results with strict filters
+  Running LLM hard criteria gate...
+  Hard gate: 48/80 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [28, 27, 26, 26, 26]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (tax_lawyer.yml)...
+  >>> SCORE: 85.67
+      Hard: three_plus_years_experience -- pass_rate: 1.00
+      Hard: has_jd_degree -- pass_rate: 1.00
+      Soft: legal_writing_expertise -- avg_score: 8.5
+      Soft: irs_audit_experience -- avg_score: 8.7
+      Soft: corporate_transaction_experience -- avg_score: 8.5
+
+============================================================
+Running: junior_corporate_lawyer -- Junior Corporate Lawyer
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=80)...
+  Got 80 results with strict filters
+  Running LLM hard criteria gate...
+  Hard gate: 13/80 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [27, 27, 26, 26, 24]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (junior_corporate_lawyer.yml)...
+  >>> SCORE: 90.33
+      Hard: appropriate_experience_level -- pass_rate: 1.00
+      Hard: reputed_law_school -- pass_rate: 1.00
+      Soft: international_law_familiarity -- avg_score: 9.2
+      Soft: ma_transaction_experience -- avg_score: 9.0
+      Soft: contract_negotiation_skills -- avg_score: 8.9
+
+============================================================
+Running: radiology -- Radiologist
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for radiology...
+  Post-filter: 120 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 63/120 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [30, 30, 29, 29, 28]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (radiology.yml)...
+  >>> SCORE: 79.00
+      Hard: has_md_degree -- pass_rate: 1.00
+      Soft: radiology_expertise -- avg_score: 8.2
+      Soft: board_certification -- avg_score: 6.4
+      Soft: diagnostic_imaging_expertise -- avg_score: 9.1
+
+============================================================
+Running: doctors_md -- Doctor (MD) -- General Practitioner
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=300)...
+  Got 300 results with strict filters
+  Running Python post-filter for doctors_md...
+  Post-filter: 37 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 19/37 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [18, 18, 17, 16, 16]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (doctors_md.yml)...
+  >>> SCORE: 63.50
+      Hard: general_practitioner_experience -- pass_rate: 0.90
+      Hard: two_plus_years_clinical -- pass_rate: 1.00
+      Hard: top_us_md_degree -- pass_rate: 0.90
+      Soft: telemedicine_comfort -- avg_score: 8.3
+      Soft: ehr_systems_familiarity -- avg_score: 7.6
+
+============================================================
+Running: biology_expert -- Biology Expert (PhD)
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for biology_expert...
+  Post-filter: 15 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 5/15 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [28, 27, 25, 25, 22]
+  Top 5 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E]
+  Submitting to eval endpoint (biology_expert.yml)...
+  >>> SCORE: 66.67
+      Hard: undergraduate_location -- pass_rate: 0.80
+      Hard: phd_from_top_us_university -- pass_rate: 0.80
+      Soft: teaching_mentoring_experience -- avg_score: 7.4
+      Soft: experimental_design_skills -- avg_score: 9.0
+      Soft: molecular_biology_research -- avg_score: 8.8
+
+============================================================
+Running: anthropology -- Anthropology PhD Student
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for anthropology...
+  Post-filter: 91 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 22/91 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [26, 26, 25, 24, 24]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (anthropology.yml)...
+  >>> SCORE: 19.33
+      Hard: phd_in_relevant_field -- pass_rate: 1.00
+      Hard: recent_phd_program -- pass_rate: 0.30
+      Soft: ethnographic_methods_expertise -- avg_score: 7.3
+      Soft: academic_output_quality -- avg_score: 5.0
+      Soft: applied_anthropology_experience -- avg_score: 7.7
+
+============================================================
+Running: mathematics_phd -- Mathematics PhD
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for mathematics_phd...
+  Post-filter: 18 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 3/18 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [18, 16, 15]
+  Top 3 candidates: [Candidate A, Candidate B, Candidate C]
+  Submitting to eval endpoint (mathematics_phd.yml)...
+  >>> SCORE: 86.67
+      Hard: undergraduate_location_math -- pass_rate: 1.00
+      Hard: phd_math_statistics -- pass_rate: 1.00
+      Soft: mathematical_modeling_proficiency -- avg_score: 8.67
+      Soft: research_expertise_math -- avg_score: 8.67
+
+============================================================
+Running: quantitative_finance -- Quantitative Finance Professional
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for quantitative_finance...
+  Post-filter: 31 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 14/31 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [29, 27, 26, 24, 24]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (quantitative_finance.yml)...
+  >>> SCORE: 85.33
+      Hard: three_plus_years_quant_finance -- pass_rate: 1.00
+      Hard: m7_mba -- pass_rate: 1.00
+      Soft: high_stakes_environment -- avg_score: 9.3
+      Soft: financial_modeling_experience -- avg_score: 8.9
+      Soft: python_quantitative_proficiency -- avg_score: 7.4
+
+============================================================
+Running: bankers -- Healthcare Investment Banker
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=150)...
+  Got 150 results with strict filters
+  Running Python post-filter for bankers...
+  Post-filter: 113 candidates remain
+  Running LLM hard criteria gate...
+  Hard gate: 43/113 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [30, 30, 30, 27, 27]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (bankers.yml)...
+  >>> SCORE: 89.00
+      Hard: two_plus_years_banking -- pass_rate: 1.00
+      Hard: mba_us_university -- pass_rate: 1.00
+      Soft: healthcare_ma_transactions -- avg_score: 9.4
+      Soft: healthcare_metrics_knowledge -- avg_score: 7.8
+      Soft: healthcare_investment_banking_experience -- avg_score: 9.5
+
+============================================================
+Running: mechanical_engineers -- Mechanical Engineer
+============================================================
+  Embedding query...
+  Searching vector index with filters (top_k=80)...
+  Got 80 results with strict filters
+  Running LLM hard criteria gate...
+  Hard gate: 36/80 passed
+  Running LLM soft criteria scoring...
+  Soft ranking: top scores = [27, 26, 26, 26, 26]
+  Top 10 candidates: [Candidate A, Candidate B, Candidate C, Candidate D, Candidate E, Candidate F, Candidate G, Candidate H, Candidate I, Candidate J]
+  Submitting to eval endpoint (mechanical_engineers.yml)...
+  >>> SCORE: 91.33
+      Hard: three_plus_years_mechanical -- pass_rate: 1.00
+      Hard: higher_degree_mechanical -- pass_rate: 1.00
+      Soft: domain_specialization_mechanical -- avg_score: 9.2
+      Soft: cad_simulation_tools_experience -- avg_score: 9.4
+      Soft: product_lifecycle_involvement -- avg_score: 8.8
+
+============================================================
+FINAL SUMMARY
+============================================================
+  tax_lawyer:                score = 85.67   candidates = 10
+  junior_corporate_lawyer:   score = 90.33   candidates = 10
+  radiology:                 score = 79.00   candidates = 10
+  doctors_md:                score = 63.50   candidates = 10
+  biology_expert:            score = 66.67   candidates = 5
+  anthropology:              score = 19.33   candidates = 10
+  mathematics_phd:           score = 86.67   candidates = 3
+  quantitative_finance:      score = 85.33   candidates = 10
+  bankers:                   score = 89.00   candidates = 10
+  mechanical_engineers:      score = 91.33   candidates = 10
+
+  Mean score (10 queries):   75.73
+  Median score:              85.50
